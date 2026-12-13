@@ -81,18 +81,18 @@ public:
 	対応した画像を出す,をメインで代入する
 	
 	*/
-private:
 	// --- ステータス項目の種類 ---
 	enum class UpgradeType
 	{
 		MoveSpeed,		//移動速度
 		AttackRange,	//攻撃範囲
 		MagnetRange,	//引き寄せ
-		//ReflectCount,	//反射回数
-		//BulletSpeed,	//弾の速度
+		ReflectCount,	//反射回数
+		BulletSpeed,	//弾の速度
 		MaxCount,		//項目の総数
 	};
 
+private:
 	// --- ひとつの選択肢を表すデータ ---
 	struct UpgradeChoice
 	{
@@ -107,7 +107,7 @@ private:
 	// --- 実際に画面に出す３つの枠 ---
 	UpgradeUIData m_uiDisplayChoices[3];
 
-	// 3. 内部的にどのタイプが選ばれているかを判別するための隠し変数（後述）
+	// 内部的にどのタイプが選ばれているかを判別するための隠し変数）
 	UpgradeType m_currentSelectedTypes[3];
 	
 

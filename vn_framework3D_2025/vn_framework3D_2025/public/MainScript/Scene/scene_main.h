@@ -599,6 +599,7 @@ private:
 	void PlayEnemyDeathEffect(NewEnemyClass* enemy);
 	void UpdateWaveKillCount(NewEnemyClass* enemy);
 	void OnEnemyKilledByBullet(NewEnemyClass* enemy);
+	void CheckEnemyBulletCollision(NewEnemyClass* enemy);
 	//==========================
 
 	void UpdateCombo(float deltaTime);			//コンボ計算・回復

@@ -158,3 +158,11 @@ bool EnemyCollisionManager::CheckEnemyPlayerCollision(NewEnemyClass* enemy,NewPl
 
 	return dir != Common::eDirection::None;
 }
+
+
+bool EnemyCollisionManager::CheckEnemyBulletCollision(NewEnemyClass* enemy, Bullet* bullet)
+{
+	auto dir =
+		Common::colliderStoS(enemy, bullet);
+	return dir != Common::eDirection::None;
+}

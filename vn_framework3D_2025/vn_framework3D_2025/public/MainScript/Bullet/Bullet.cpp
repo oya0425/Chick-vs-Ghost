@@ -5,7 +5,7 @@ namespace
 {
 	// --- UpDate ---
 
-	constexpr float boxColSize = 2.0f;
+	constexpr float boxColSize = 5.0f;
 
 }
 
@@ -13,7 +13,7 @@ Bullet::Bullet() :CharacterBase(),m_velocity(XMVectorZero())
 {
 	m_isActive = false;
 	GetCollision().SetSize(XMVectorSet(1.0f, 1.0f, 1.0f, 0.0f) * boxColSize);
-	GetCollision().SetCenter(XMVectorSet(0, boxColSize / 2, 0, 0));
+	GetCollision().SetCenter(XMVectorSet(0.0f, boxColSize / 2.0f, 0.0f, 0.0f));
 
 }
 
@@ -72,7 +72,7 @@ void Bullet::Update(float deltaTime)
 			SetVelocity(vel);
 
 			// 押し戻し
-			pos += vel * (deltaTime * 1.2f/*壁に埋まるようになったらすこし値を入れる*/)* m_currentSpeed;
+			pos += vel * (deltaTime * 2.2f/*壁に埋まるようになったらすこし値を入れる*/)* m_currentSpeed;
 
 			m_bounceCount++;
 			m_isHitWall = false; // フラグを戻す
@@ -87,14 +87,14 @@ void Bullet::Update(float deltaTime)
 		}
 		m_isActive = false;
 		GetModel()->setPosition(0.0f, -10.0f, 0.0f);
-		return; // 死亡したらここで終了
+		return; 
 
 	}
-	// モデルへの最終反映
-	// posとvelから向きをセットする
+	//モデルへの最終反映
+	//posとvelから向きをセットする
 	GetModel()->setPosition(&pos);
 
-	// 向きの更新（速度ベクトルから角度を算出）
+	//向きの更新（速度ベクトルから角度を算出）
 	float angle = atan2f(XMVectorGetX(vel), XMVectorGetZ(vel));
 	GetModel()->setRotationY(angle);
 }
@@ -104,7 +104,7 @@ void Bullet::Shoot(XMVECTOR playerPos,XMVECTOR playerDir,float playerRotY)
 		if (m_isActive)
 		{
 			// Yに足したい値
-			XMVECTOR offset = XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
+			XMVECTOR offset = XMVectorSet(0.0f, 0.0f, 0.0f, 0.0f);
 
 			m_isHitWall = false;
 			// プレイヤー位置から発射

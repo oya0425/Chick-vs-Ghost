@@ -256,15 +256,17 @@ namespace {
 			L"data/image/BackGroundWhite.png",
 			L"data/image/引き寄せ攻撃のアイコン.png"
 		},
+		//弾の反射回数
 		{
-			L"data/image/IMG_E6067.png",
+			L"data/image/フレーム１.png",
 			L"data/image/BackGroundWhite.png",
-			L"data/image/IMG_E6067.png"
+			L"data/image/移動速度アップのアイコン.png"
 		},
+		//弾の速度
 		{
-			L"data/image/IMG_E6067.png",
-			L"data/image/BackGround.png",
-			L"data/image/IMG_E6067.png"
+			L"data/image/フレーム１.png",
+			L"data/image/BackGroundWhite.png",
+			L"data/image/移動速度アップのアイコン.png"
 		}
 	};
 }
@@ -523,18 +525,19 @@ void SceneMain::InitializePlayer()
 
 	registerObject(m_pNewPlayer->GetUpKaraModel());
 
-	m_pGameOverPlayer = new vnSprite(offScreen, 200, 128, 128, L"data/image/プレイヤーゲームオーバー.png");
+	m_pGameOverPlayer = new vnSprite(offScreen, 200.0f, 128.0f, 128.0f, L"data/image/プレイヤーゲームオーバー.png");
 	registerObject(m_pGameOverPlayer);
 
 	// --- 弾 ---
 	m_pBullet = new Bullet();
-	m_pBullet->SetModel(new vnCharacter(L"data/model/Brid/KaraUp/", L"KaraUp.bone"));
-	m_pBullet->GetModel()->SetAllPartsDiffuse(V_GAME_COLOR_YELLOW, 1);
+	m_pBullet->SetModel(new vnCharacter(L"data/model/Brid/brid_animation_new/", L"brid.bone"));
+	//m_pBullet->GetModel()->SetAllPartsDiffuse(V_GAME_COLOR_YELLOW, 1.0f);
 
 	RegisterCharacter(m_pBullet->GetModel());
 
-	m_pBullet->GetModel()->setPositionY(-10.0f);
-	m_pBullet->GetModel()->setScale(2, 2, 2);
+	m_pBullet->GetModel()->setPositionY(-100.0f);
+	float bulletModelSize = 3.0f;
+	m_pBullet->GetModel()->setScale(bulletModelSize, bulletModelSize, bulletModelSize);
 
 	m_pNewPlayer->SetBulletClass(m_pBullet);
 
@@ -1118,7 +1121,7 @@ void SceneMain::InitializeUpgradeUI()
 
 	// アップグレードUI
 	m_pUpgradeUI = new UpgradeSelectionUI;
-	for (int i = 0; i < 3; i++)
+	for (auto i = 0; i < static_cast<int>(ExperienceManager::UpgradeType::MaxCount); i++)
 	{
 		const auto& resource = upgradeUIResources[i];
 
@@ -1661,7 +1664,7 @@ void SceneMain::execute()
 		m_fpsTimer = 0.0f;
 	}
 
-	vnFont::print(370, 520, L"FPS: %.1f", m_fps);
+	//vnFont::print(370, 520, L"FPS: %.1f", m_fps);
 
 	//ゲーム開始前、クリア、ゲームオーバー、終了時以外鳴らし続ける
 	if (m_gameState != GameState::GameClear &&
@@ -3762,6 +3765,10 @@ void SceneMain::UpdatePlayer(float deltaTime)
 {
 	m_pNewPlayer->Update(deltaTime);
 
+	//XMVECTOR bulletcenter = XMVectorAdd(*m_pBullet->GetModel()->getPosition(), m_pBullet->GetCollision().GetCenter());
+	//vnDebugDraw::Box(bulletcenter, m_pBullet->GetCollision().GetSize(), GAME_COLOR_BLUE);
+
+
 	XMVECTOR movePlayer = m_pNewPlayer->GetRigidbody().getMoveDelta();
 	if (!XMVector3Equal(movePlayer, XMVectorZero()))
 	{
@@ -3921,23 +3928,22 @@ void SceneMain::UpdateEnemyAttackCollision()
 			continue;
 		}
 
-		// プレイヤーとの衝突
 		if (enemy->GetState() != NewEnemyClass::eState::KnockBack)
 		{
 			if (m_enemyCollisionManager->CheckEnemyPlayerCollision(enemy, m_pNewPlayer))
 			{
+				// プレイヤーとの衝突
 				OnEnemyKilledByPlayer(enemy);
+			}
+			else if (m_enemyCollisionManager->CheckEnemyBulletCollision(enemy, m_pBullet))
+			{
+				// 弾との衝突
+				OnEnemyKilledByBullet(enemy);
 			}
 			else
 			{
 				InFence(enemy->GetModel());
 			}
-		}
-
-		// 弾との衝突
-		if (enemy->GetState() != NewEnemyClass::eState::KnockBack)
-		{
-			//CheckEnemyBulletCollision(enemy);
 		}
 	}
 }
@@ -4005,14 +4011,12 @@ void SceneMain::OnEnemyKilledByPlayer(NewEnemyClass* enemy)
 
 	if (m_pNewPlayer->IsAreaAttack())
 	{
-		source =
-			NewEnemyClass::DamageSource::AreaAttack;
+		source = NewEnemyClass::DamageSource::AreaAttack;
 	}
 
 	if (m_pNewPlayer->IsPulling())
 	{
-		source =
-			NewEnemyClass::DamageSource::PullAttack;
+		source = NewEnemyClass::DamageSource::PullAttack;
 	}
 	if (enemy->GetIsLeader())
 	{

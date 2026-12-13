@@ -22,6 +22,8 @@ public:
 	//“G‚ÆƒvƒŒƒCƒ„[‚Ì“–‚½‚è”»’è
 	bool CheckEnemyPlayerCollision(NewEnemyClass* enemy, NewPlayerClass* player);
 
+	bool CheckEnemyBulletCollision(NewEnemyClass* enemy, Bullet* bullet);
+
 private:
 	EnemyPool* m_enemyPool = nullptr;
 	WaveManager* m_waveManager = nullptr;

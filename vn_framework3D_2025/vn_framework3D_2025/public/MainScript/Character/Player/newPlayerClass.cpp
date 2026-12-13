@@ -286,8 +286,8 @@ void NewPlayerClass::UpdateSkills(float deltaTime)
 	UpdateAreaAttackSkill(deltaTime);
 
 	//’eUŒ‚
-	//UpdateBulletAttack(deltaTime);
-	//m_bullet->Update(deltaTime);
+	UpdateBulletAttack(deltaTime);
+	m_bullet->Update(deltaTime);
 
 	//ˆø‚«Šñ‚¹UŒ‚
 	UpdatePullSkill(deltaTime);
